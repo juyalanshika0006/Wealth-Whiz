@@ -57,6 +57,16 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        wealth: {
+          brown: "hsl(var(--wealth-brown))",
+          "brown-dark": "hsl(var(--wealth-brown-dark))",
+          "brown-light": "hsl(var(--wealth-brown-light))",
+          beige: "hsl(var(--wealth-beige))",
+          "beige-dark": "hsl(var(--wealth-beige-dark))",
+          cream: "hsl(var(--wealth-cream))",
+          success: "hsl(var(--wealth-success))",
+          warning: "hsl(var(--wealth-warning))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -65,20 +75,12 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
       },
       animation: {

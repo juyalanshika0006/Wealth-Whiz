@@ -2,26 +2,27 @@ export interface Expense {
   id: string;
   date: string;
   description: string;
-  category: "Food" | "Travel" | "Shopping" | "Bills" | "Entertainment";
+  category: string;
+  paymentMethod: "Cash" | "UPI";
   amount: number;
 }
 
 export const expenses: Expense[] = [
-  { id: "1", date: "2026-04-05", description: "Whole Foods Market", category: "Food", amount: 87.45 },
-  { id: "2", date: "2026-04-04", description: "Uber to Airport", category: "Travel", amount: 42.00 },
-  { id: "3", date: "2026-04-04", description: "Amazon - Headphones", category: "Shopping", amount: 129.99 },
-  { id: "4", date: "2026-04-03", description: "Netflix Subscription", category: "Entertainment", amount: 15.99 },
-  { id: "5", date: "2026-04-03", description: "Electric Bill", category: "Bills", amount: 134.20 },
-  { id: "6", date: "2026-04-02", description: "Starbucks Coffee", category: "Food", amount: 6.75 },
-  { id: "7", date: "2026-04-02", description: "Gas Station", category: "Travel", amount: 55.00 },
-  { id: "8", date: "2026-04-01", description: "Zara - Jacket", category: "Shopping", amount: 89.90 },
-  { id: "9", date: "2026-04-01", description: "Spotify Premium", category: "Entertainment", amount: 9.99 },
-  { id: "10", date: "2026-03-31", description: "Trader Joe's", category: "Food", amount: 62.30 },
-  { id: "11", date: "2026-03-30", description: "Internet Bill", category: "Bills", amount: 79.99 },
-  { id: "12", date: "2026-03-29", description: "Sushi Restaurant", category: "Food", amount: 48.50 },
-  { id: "13", date: "2026-03-28", description: "Train Ticket", category: "Travel", amount: 32.00 },
-  { id: "14", date: "2026-03-27", description: "Book Store", category: "Shopping", amount: 24.99 },
-  { id: "15", date: "2026-03-26", description: "Movie Tickets", category: "Entertainment", amount: 28.00 },
+  { id: "1", date: "2026-04-05", description: "Whole Foods Market", category: "Food", paymentMethod: "UPI", amount: 87.45 },
+  { id: "2", date: "2026-04-04", description: "Uber to Airport", category: "Travel", paymentMethod: "UPI", amount: 42.0 },
+  { id: "3", date: "2026-04-04", description: "Amazon - Headphones", category: "Shopping", paymentMethod: "UPI", amount: 129.99 },
+  { id: "4", date: "2026-04-03", description: "Netflix Subscription", category: "Entertainment", paymentMethod: "UPI", amount: 15.99 },
+  { id: "5", date: "2026-04-03", description: "Electric Bill", category: "Bills", paymentMethod: "UPI", amount: 134.2 },
+  { id: "6", date: "2026-04-02", description: "Starbucks Coffee", category: "Food", paymentMethod: "Cash", amount: 6.75 },
+  { id: "7", date: "2026-04-02", description: "Gas Station", category: "Travel", paymentMethod: "Cash", amount: 55.0 },
+  { id: "8", date: "2026-04-01", description: "Zara - Jacket", category: "Shopping", paymentMethod: "UPI", amount: 89.9 },
+  { id: "9", date: "2026-04-01", description: "Spotify Premium", category: "Entertainment", paymentMethod: "UPI", amount: 9.99 },
+  { id: "10", date: "2026-03-31", description: "Trader Joe's", category: "Food", paymentMethod: "UPI", amount: 62.3 },
+  { id: "11", date: "2026-03-30", description: "Internet Bill", category: "Bills", paymentMethod: "UPI", amount: 79.99 },
+  { id: "12", date: "2026-03-29", description: "Sushi Restaurant", category: "Food", paymentMethod: "Cash", amount: 48.5 },
+  { id: "13", date: "2026-03-28", description: "Train Ticket", category: "Travel", paymentMethod: "UPI", amount: 32.0 },
+  { id: "14", date: "2026-03-27", description: "Book Store", category: "Shopping", paymentMethod: "Cash", amount: 24.99 },
+  { id: "15", date: "2026-03-26", description: "Movie Tickets", category: "Entertainment", paymentMethod: "Cash", amount: 28.0 },
 ];
 
 export const categoryEmoji: Record<string, string> = {
@@ -30,6 +31,11 @@ export const categoryEmoji: Record<string, string> = {
   Shopping: "🛍️",
   Bills: "📄",
   Entertainment: "🎬",
+};
+
+export const paymentMethodEmoji: Record<string, string> = {
+  Cash: "💵",
+  UPI: "📱",
 };
 
 export const categoryColors: Record<string, string> = {

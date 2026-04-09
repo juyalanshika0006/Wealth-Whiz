@@ -1,9 +1,22 @@
 import * as React from "react";
+import { motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+import { cardMotion } from "@/lib/animations";
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("rounded-lg border bg-card text-card-foreground shadow-sm", className)} {...props} />
+  <motion.div
+    ref={ref}
+    initial={cardMotion.initial}
+    animate={cardMotion.animate}
+    transition={cardMotion.transition}
+    whileHover={cardMotion.whileHover}
+    className={cn(
+      "rounded-lg border bg-card/80 text-card-foreground shadow-sm backdrop-blur-sm transition-[transform,box-shadow,border-color] duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md",
+      className,
+    )}
+    {...props}
+  />
 ));
 Card.displayName = "Card";
 

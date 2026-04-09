@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { motion } from "framer-motion";
 import {
   PieChart,
   Pie,
@@ -12,9 +13,61 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { insights, categoryBreakdown, comparisonData } from "@/lib/mockData";
+import { getOnboardingProfile } from "@/lib/onboarding";
+import { useExpenses } from "@/lib/expensesStore";
+import { buildPersonaInsights } from "@/lib/personaExperience";
+import { sanitizeExpenses } from "@/lib/expenseValidation";
+import { usePageReady } from "@/hooks/usePageReady";
+import { PageSkeleton } from "@/components/ui/page-skeleton";
 
 export default function Insights() {
+  const isReady = usePageReady();
+  const profile = getOnboardingProfile();
+  const { expenseList } = useExpenses();
+  const now = new Date();
+  const currentMonth = now.toISOString().slice(0, 7);
+  const previous = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const previousMonth = `${previous.getFullYear()}-${String(previous.getMonth() + 1).padStart(2, "0")}`;
+
+  const validExpenses = sanitizeExpenses(expenseList);
+  const monthExpenses = validExpenses.filter((expense) => expense.date.startsWith(currentMonth));
+  const lastMonthExpenses = validExpenses.filter((expense) => expense.date.startsWith(previousMonth));
+  const spentThisMonth = monthExpenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const behaviorInsights = buildPersonaInsights(profile, spentThisMonth);
+
+  const categoryTotals = monthExpenses.reduce<Record<string, number>>((acc, expense) => {
+    acc[expense.category] = (acc[expense.category] || 0) + expense.amount;
+    return acc;
+  }, {});
+
+  const categoryBreakdown = Object.entries(categoryTotals).map(([name, amount], index) => ({
+    name,
+    value: spentThisMonth > 0 ? Number(((amount / spentThisMonth) * 100).toFixed(1)) : 0,
+    fill: ["hsl(30, 25%, 45%)", "hsl(30, 25%, 35%)", "hsl(30, 20%, 65%)", "hsl(25, 15%, 50%)", "hsl(35, 30%, 55%)"][
+      index % 5
+    ],
+  }));
+
+  const thisMonthByCategory = monthExpenses.reduce<Record<string, number>>((acc, expense) => {
+    acc[expense.category] = (acc[expense.category] || 0) + expense.amount;
+    return acc;
+  }, {});
+  const lastMonthByCategory = lastMonthExpenses.reduce<Record<string, number>>((acc, expense) => {
+    acc[expense.category] = (acc[expense.category] || 0) + expense.amount;
+    return acc;
+  }, {});
+
+  const categories = Array.from(new Set([...Object.keys(thisMonthByCategory), ...Object.keys(lastMonthByCategory)]));
+  const comparisonData = categories.map((name) => ({
+    name,
+    thisMonth: thisMonthByCategory[name] || 0,
+    lastMonth: lastMonthByCategory[name] || 0,
+  }));
+
+  if (!isReady) {
+    return <PageSkeleton />;
+  }
+
   return (
     <div className="max-w-6xl mx-auto space-y-6 animate-fade-in">
       <h1 className="text-2xl font-bold text-foreground">Insights</h1>
@@ -24,10 +77,16 @@ export default function Insights() {
 
       {/* Behavior Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {insights.map((insight, i) => (
-          <Card key={i} className="animate-slide-up" style={{ animationDelay: `${i * 0.08}s` }}>
+        {behaviorInsights.map((insight, i) => (
+          <Card key={i} className="animate-slide-up">
             <CardContent className="p-5 flex gap-4">
-              <span className="text-2xl shrink-0">{insight.icon}</span>
+              <motion.span
+                className="text-2xl shrink-0"
+                animate={{ y: [0, -2, 0] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: i * 0.1 }}
+              >
+                {insight.icon}
+              </motion.span>
               <div>
                 <p className="font-semibold text-foreground">{insight.title}</p>
                 <p className="text-sm text-muted-foreground mt-1">
@@ -116,12 +175,15 @@ export default function Insights() {
                     fill="hsl(30, 25%, 45%)"
                     radius={[4, 4, 0, 0]}
                     name="This Month"
+                    animationDuration={700}
                   />
                   <Bar
                     dataKey="lastMonth"
                     fill="hsl(30, 20%, 75%)"
                     radius={[4, 4, 0, 0]}
                     name="Last Month"
+                    animationBegin={140}
+                    animationDuration={700}
                   />
                 </BarChart>
               </ResponsiveContainer>
